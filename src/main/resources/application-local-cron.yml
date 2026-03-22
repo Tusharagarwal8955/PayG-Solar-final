@@ -1,0 +1,8 @@
+# Fast scheduler for manual testing (lock job every minute at second 0).
+# Run: mvn spring-boot:run -Dspring-boot.run.profiles=local-cron
+#
+# Even faster (every 15s): cron: "0/15 * * * * *"
+
+app:
+  locking:
+    cron: "0 * * * * *"

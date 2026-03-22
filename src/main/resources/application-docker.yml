@@ -1,0 +1,35 @@
+spring:
+  rabbitmq:
+    host: ${RABBITMQ_HOST:rabbitmq}
+    port: ${RABBITMQ_PORT:5672}
+    username: ${RABBITMQ_USERNAME:guest}
+    password: ${RABBITMQ_PASSWORD:guest}
+
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:paygdb}
+    driver-class-name: org.postgresql.Driver
+    username: ${DB_USERNAME:payg_user}
+    password: ${DB_PASSWORD:payg_secret}
+
+  jpa:
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    hibernate:
+      ddl-auto: validate
+
+  h2:
+    console:
+      enabled: false
+
+  sql:
+    init:
+      # Schema is applied by Postgres via docker-entrypoint-initdb.d (see docker-compose.yml).
+      mode: never
+
+app:
+  business:
+    zone: UTC
+  rabbitmq:
+    enabled: true
+    payments-queue: payg.payments.events
+  gateway:
+    base-url: http://localhost:8080/mock/mobile-money
